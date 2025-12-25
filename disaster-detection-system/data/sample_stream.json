@@ -1,0 +1,47 @@
+[
+  {
+    "id": "p001",
+    "timestamp": "2025-12-25T10:00:02Z",
+    "text": "Breaking: wildfire spreading fast near Los Angeles hills. Smoke visible for miles! #wildfire",
+    "image_url": "/media/placeholder?text=Wildfire",
+    "lat": null,
+    "lon": null,
+    "user": {"verified": false, "followers": 180, "account_age_days": 900}
+  },
+  {
+    "id": "p002",
+    "timestamp": "2025-12-25T10:00:06Z",
+    "text": "Flood warning issued for parts of Jakarta. Roads are underwater. Stay safe.",
+    "image_url": "/media/placeholder?text=Flood",
+    "lat": -6.2088,
+    "lon": 106.8456,
+    "user": {"verified": true, "followers": 52000, "account_age_days": 4000}
+  },
+  {
+    "id": "p003",
+    "timestamp": "2025-12-25T10:00:10Z",
+    "text": "I heard there's an earthquake but not sure if it's real. My cousin said so.",
+    "image_url": "",
+    "lat": null,
+    "lon": null,
+    "user": {"verified": false, "followers": 12, "account_age_days": 40}
+  },
+  {
+    "id": "p004",
+    "timestamp": "2025-12-25T10:00:14Z",
+    "text": "Tornado sirens in Oklahoma City. Taking shelter now.",
+    "image_url": "/media/placeholder?text=Tornado",
+    "lat": null,
+    "lon": null,
+    "user": {"verified": false, "followers": 950, "account_age_days": 1200}
+  },
+  {
+    "id": "p005",
+    "timestamp": "2025-12-25T10:00:18Z",
+    "text": "Beautiful sunset today!",
+    "image_url": "",
+    "lat": null,
+    "lon": null,
+    "user": {"verified": false, "followers": 77, "account_age_days": 300}
+  }
+]

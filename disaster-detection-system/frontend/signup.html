@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Disaster Watch - Sign Up</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="view view-auth is-active" aria-hidden="false">
+        <div class="auth-card">
+          <div class="auth-title">Disaster Watch</div>
+          <div class="auth-subtitle">Sign UP</div>
+
+          <form id="signup-form" class="auth-form">
+            <label class="field">
+              <div class="field-label">Username</div>
+              <input id="signup-username" class="input" type="text" placeholder="Enter username" autocomplete="username" />
+            </label>
+            <label class="field">
+              <div class="field-label">Email</div>
+              <input id="signup-email" class="input" type="email" placeholder="Enter Email" autocomplete="email" />
+            </label>
+            <label class="field">
+              <div class="field-label">Password</div>
+              <input id="signup-password" class="input" type="password" placeholder="Enter Password" autocomplete="new-password" />
+            </label>
+            <button class="btn btn-primary" type="submit">Sign Up</button>
+          </form>
+
+          <div class="auth-links">
+            <a class="link" href="/login">Already have an account? Login</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

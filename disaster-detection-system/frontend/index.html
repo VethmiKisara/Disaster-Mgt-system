@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Disaster Watch</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <main id="app" class="app">
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="view view-shell" aria-hidden="true">
+        <header class="shell-topbar">
+          <div class="shell-topbar-left">
+            <div class="brand">
+              <div class="brand-mark">DW</div>
+              <div class="brand-text">Disaster Watch</div>
+            </div>
+          </div>
+          <nav class="shell-topbar-nav">
+            <a class="toplink" href="#dashboard">Home</a>
+            <a class="toplink" href="#alerts">Alert Logs</a>
+            <a class="toplink" href="#dashboard">About</a>
+            <a id="logout" class="toplink toplink-danger" href="#login">Logout</a>
+          </nav>
+        </header>
+
+        <div class="shell-body">
+          <aside class="sidebar">
+            <div class="sidebar-brand">Disaster Watch</div>
+            <a class="sidebar-item is-active" href="#dashboard">Dashboard</a>
+            <a class="sidebar-item" href="#alerts">Alert Logs</a>
+            <a class="sidebar-item" href="#admin">Admin panel</a>
+            <a class="sidebar-item is-disabled" href="#dashboard" aria-disabled="true">Settings</a>
+          </aside>
+
+          <section class="content">
+            <div class="content-header">Live Dashboard</div>
+            <div class="dashboard-grid">
+              <div class="map-card">
+                <div id="map" class="map"></div>
+              </div>
+
+              <aside class="right-rail">
+                <div class="card">
+                  <div class="card-title">Filter Alerts</div>
+                  <div class="form">
+                    <label class="field">
+                      <div class="field-label">Disaster type</div>
+                      <select id="filter-type" class="select">
+                        <option value=""> </option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <div class="field-label">Confidence</div>
+                      <select id="filter-confidence" class="select">
+                        <option value=""> </option>
+                        <option value="0.80">High (≥ 0.80)</option>
+                        <option value="0.65">Medium (≥ 0.65)</option>
+                        <option value="0.55">Low (≥ 0.55)</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <div class="field-label">Location</div>
+                      <select id="filter-location" class="select">
+                        <option value=""> </option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-title">Active Alerts</div>
+                  <div id="active-alerts" class="alerts"></div>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ALERT LOGS -->
+      <section id="view-alerts" class="view view-shell" aria-hidden="true">
+        <header class="shell-topbar">
+          <div class="shell-topbar-left">
+            <div class="brand">
+              <div class="brand-mark">DW</div>
+              <div class="brand-text">Disaster Watch</div>
+            </div>
+          </div>
+          <nav class="shell-topbar-nav">
+            <a class="toplink" href="#dashboard">Home</a>
+            <a class="toplink" href="#alerts">Alert Logs</a>
+            <a class="toplink" href="#dashboard">About</a>
+            <a id="logout-3" class="toplink toplink-danger" href="#login">Logout</a>
+          </nav>
+        </header>
+
+        <div class="shell-body">
+          <aside class="sidebar">
+            <div class="sidebar-brand">Disaster Watch</div>
+            <a class="sidebar-item" href="#dashboard">Dashboard</a>
+            <a class="sidebar-item is-active" href="#alerts">Alert Logs</a>
+            <a class="sidebar-item" href="#admin">Admin panel</a>
+            <a class="sidebar-item is-disabled" href="#alerts" aria-disabled="true">Settings</a>
+          </aside>
+
+          <section class="content">
+            <div class="content-header">Alert Logs</div>
+            <div class="card">
+              <div class="card-title">Latest Alerts</div>
+              <div class="card-subtitle">Shows time/date, image (if available), and full event details.</div>
+              <div id="alert-logs" class="alert-logs"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ADMIN -->
+      <section id="view-admin" class="view view-shell" aria-hidden="true">
+        <header class="shell-topbar">
+          <div class="shell-topbar-left">
+            <div class="brand">
+              <div class="brand-mark">DW</div>
+              <div class="brand-text">Disaster Watch</div>
+            </div>
+          </div>
+          <nav class="shell-topbar-nav">
+            <a class="toplink" href="#dashboard">Home</a>
+            <a class="toplink" href="#alerts">Alert Logs</a>
+            <a class="toplink" href="#admin">About</a>
+            <a id="logout-2" class="toplink toplink-danger" href="#login">Logout</a>
+          </nav>
+        </header>
+
+        <div class="shell-body">
+          <aside class="sidebar">
+            <div class="sidebar-brand">Disaster Watch</div>
+            <a class="sidebar-item" href="#dashboard">Dashboard</a>
+            <a class="sidebar-item" href="#alerts">Alert Logs</a>
+            <a class="sidebar-item is-active" href="#admin">Admin panel</a>
+            <a class="sidebar-item is-disabled" href="#admin" aria-disabled="true">Alert Logs</a>
+            <a class="sidebar-item is-disabled" href="#admin" aria-disabled="true">Settings</a>
+          </aside>
+
+          <section class="content">
+            <div class="content-header">Admin Panel</div>
+
+            <div class="card card-pad">
+              <div class="card-title">Configure Data Filters</div>
+              <div class="card-subtitle">Enter disaster-related keywords or hashtags used to ingest relevant data from social media or datasets.</div>
+              <label class="field">
+                <div class="field-label">Keywords / Hashtags (comma-separated)</div>
+                <textarea id="admin-filters" class="textarea" rows="4" placeholder="#earthquake, #flood"></textarea>
+              </label>
+              <button id="admin-save-filters" class="btn btn-primary" type="button">Save Filters</button>
+            </div>
+
+            <div class="card card-pad">
+              <div class="card-title">Supply Data Stream</div>
+              <div class="card-subtitle">Upload offline datasets, archived files, or simulated data streams (text, images, metadata).</div>
+              <label class="field">
+                <div class="field-label">Upload Dataset (CSV / JSON / ZIP)</div>
+                <input id="admin-upload" class="input" type="file" />
+              </label>
+              <button id="admin-save-upload" class="btn btn-primary" type="button">Save Filters</button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/frontend-config.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/map.js"></script>
+    <script src="/js/alerts.js"></script>
+  </body>
+</html>
