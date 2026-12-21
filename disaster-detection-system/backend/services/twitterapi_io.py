@@ -33,6 +33,10 @@ class TwitterApiIoError(RuntimeError):
     pass
 
 
+class TwitterApiIoDiscontinued(TwitterApiIoError):
+    """Changing auth or trying a different search path cannot restore the service."""
+
+
 class TwitterApiIoClient:
     def __init__(self, cfg: TwitterApiIoConfig):
         self._cfg = cfg
@@ -51,6 +55,13 @@ class TwitterApiIoClient:
         headers.setdefault("Content-Type", "application/json")
         resp = requests.get(url, headers=headers, params=params, timeout=self._cfg.timeout_seconds)
         # twitterapi.io returns JSON on success; on errors may return text.
+        if resp.status_code == 410:
+            try:
+                error = resp.json()
+            except ValueError:
+                error = None
+            if isinstance(error, dict) and error.get("code") == "service_discontinued":
+                raise TwitterApiIoDiscontinued("HTTP 410: service_discontinued")
         if resp.status_code >= 400:
             raise TwitterApiIoError(f"twitterapi.io HTTP {resp.status_code}: {resp.text[:500]}")
         try:
@@ -95,6 +106,8 @@ class TwitterApiIoClient:
         for mode in modes_to_try:
             try:
                 return self._get_json(advanced_url, params=advanced_params, auth_mode=mode)
+            except TwitterApiIoDiscontinued:
+                raise
             except Exception as e:
                 last_err = e
 
@@ -104,6 +117,8 @@ class TwitterApiIoClient:
         for mode in modes_to_try:
             try:
                 return self._get_json(v1_url, params=v1_params, auth_mode=mode)
+            except TwitterApiIoDiscontinued:
+                raise
             except Exception as e:
                 last_err = e
 
